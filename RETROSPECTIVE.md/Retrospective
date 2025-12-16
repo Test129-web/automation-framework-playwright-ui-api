@@ -1,0 +1,73 @@
+Automation Framework – Banking Domain
+Summary
+
+This automation framework was designed as a foundational, production-ready test platform for a banking application, covering UI and API validation with CI integration. The current implementation demonstrates core quality engineering principles while intentionally keeping scope small to ensure clarity, reliability, and extensibility.
+
+Key Trade-offs & Design Decisions
+1. Scope vs Realism
+
+Public demo applications were used instead of real banking systems to keep the solution executable and reproducible.
+
+As a result, advanced banking workflows (fund transfers, account balances, KYC flows) are represented structurally rather than functionally.
+
+Rationale:
+The framework prioritizes architecture, maintainability, and test strategy, which are transferable across banking products.
+
+2. UI + API Split
+
+UI tests validate critical user journeys (login success/failure).
+
+API tests validate contract, status codes, and schema basics.
+
+Rationale:
+In banking systems, API stability is more critical than UI, so the framework intentionally keeps UI tests minimal and pushes validation closer to the backend.
+
+3. Reporting Choice
+
+HTML reporting (Playwright) was chosen for simplicity and local execution.
+
+Allure integration was added for enterprise-grade reporting needs.
+
+Rationale:
+Banking organizations typically require traceability, auditability, and historical trend analysis, which Allure supports well.
+
+Handling Sensitive Data (Banking Context)
+
+No credentials or secrets are committed to source control.
+
+Framework is designed to support:
+
+Environment variables
+
+Encrypted secret managers (Vault, AWS Secrets Manager, Azure Key Vault)
+
+Test data avoids PII and financial identifiers.
+
+Banking Alignment:
+Meets expectations for PCI DSS, SOC2, and internal security policies.
+
+Flakiness & Reliability Strategy
+
+Playwright’s auto-waiting mechanisms reduce timing-related failures.
+
+Retries are limited and used only in CI to avoid masking real issues.
+
+Tests are deterministic and data-isolated.
+
+Banking Expectation:
+False positives are unacceptable in regulated environments; reliability is prioritized over speed.
+
+CI/CD Readiness
+
+Framework integrates seamlessly with GitHub Actions / Jenkins.
+
+Supports:
+
+Smoke test execution on pull requests
+
+Report publishing for audit and review
+
+Headless and headed execution
+
+Banking Alignment:
+Supports gated releases and controlled promotion across environments (DEV → UAT → PROD).
